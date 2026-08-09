@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div>
+                <h1>
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    Weather Dashboard
+                </h1>
+
+                <p>
+                    Real-time weather information at your fingertips
+                </p>
+            </div>
+
+            <button id="unitToggle" class="unit-btn">
+                °C / °F
+            </button>
+
+        </header>
+
+
+        <!-- Search -->
+        <section class="search-section">
+
+            <form id="searchForm">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Enter city name..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+            <button id="locationBtn" class="location-btn">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                Use My Location
+            </button>
+
+        </section>
+
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <p>Loading weather data...</p>
+
+        </div>
+
+
+        <!-- Error -->
+        <div id="errorMessage" class="error hidden">
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <span id="errorText">
+                Unable to load weather data.
+            </span>
+        </div>
+
+
+        <!-- Weather Content -->
+        <main id="weatherContent" class="hidden">
+
+            <!-- Current Weather -->
+            <section class="current-weather">
+
+                <div class="current-left">
+
+                    <div class="location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+                            <h2 id="cityName">Mumbai</h2>
+                            <p id="countryName">India</p>
+                        </div>
+
+                    </div>
+
+                    <p id="currentDate" class="date"></p>
+
+                    <div class="temperature-container">
+
+                        <div id="weatherIcon" class="weather-icon">
+                            ☀️
+                        </div>
+
+                        <div>
+
+                            <div class="temperature">
+                                <span id="temperature">--</span>
+                                <span id="temperatureUnit">°C</span>
+                            </div>
+
+                            <p id="weatherDescription">
+                                Loading...
+                            </p>
+
+                            <p class="feels">
+                                Feels like
+                                <span id="feelsLike">--</span>
+                                <span id="feelsUnit">°C</span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Weather Details -->
+                <div class="weather-details">
+
+                    <div class="detail-card">
+
+                        <i class="fa-solid fa-droplet"></i>
+
+                        <div>
+                            <span>Humidity</span>
+                            <strong id="humidity">--%</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <i class="fa-solid fa-wind"></i>
+
+                        <div>
+                            <span>Wind Speed</span>
+                            <strong id="windSpeed">-- km/h</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <i class="fa-solid fa-cloud"></i>
+
+                        <div>
+                            <span>Cloud Cover</span>
+                            <strong id="cloudCover">--%</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <i class="fa-solid fa-umbrella"></i>
+
+                        <div>
+                            <span>Rain</span>
+                            <strong id="rain">-- mm</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Sun Information -->
+            <section class="sun-section">
+
+                <div class="sun-card">
+
+                    <i class="fa-solid fa-sun"></i>
+
+                    <div>
+                        <span>Sunrise</span>
+                        <strong id="sunrise">--:--</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="sun-card">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                    <div>
+                        <span>Sunset</span>
+                        <strong id="sunset">--:--</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Forecast -->
+            <section class="forecast-section">
+
+                <div class="section-title">
+
+                    <h2>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        7-Day Forecast
+                    </h2>
+
+                </div>
+
+                <div id="forecastContainer" class="forecast-container">
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                Weather Dashboard
+                <span>•</span>
+                Powered by Open-Meteo
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
